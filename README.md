@@ -1,68 +1,97 @@
-URL Shortener API 🚀
-Простой сервис для сокращения ссылок на Go с использованием PostgreSQL для хранения и Redis для кеширования.
+Чтобы сделать `README.md` на GitHub по-настоящему профессиональным, нужно использовать возможности разметки Markdown: иконки (эмодзи), щиты (badges), блоки кода и скриншоты.
 
-🛠 Стек технологий
-Language: Go 1.22+
+Вот улучшенная версия твоего `README.md`. Просто скопируй этот текст в свой файл:
 
-Database: PostgreSQL (основное хранилище)
+---
 
-Cache: Redis (ускорение переходов)
+```markdown
+# 🔗 URL Shortener Service
 
-Libraries: go-redis, pq (драйвер Postgres), godotenv.
+![Go Version](https://img.shields.io/badge/Go-1.23+-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-🚀 Запуск проекта
-1. Окружение (Docker)
-Запустите базы данных через Docker Desktop:
+Эффективный сервис для сокращения ссылок, построенный на архитектуре Go с использованием двухуровневого хранения: **PostgreSQL** для надежности и **Redis** для молниеносного кеширования.
 
-Bash
+---
+
+## ✨ Основные возможности
+
+* **Генерация коротких кодов**: Превращение длинных URL в компактные ключи на основе Base62 и наносекунд.
+* **Умное кеширование**: Автоматическое сохранение популярных ссылок в Redis при первом GET-запросе.
+* **Высокая производительность**: Минимизация нагрузки на основную БД за счет использования оперативной памяти.
+
+---
+
+## 🚀 Быстрый старт
+
+### 1. Окружение
+Убедитесь, что у вас запущены контейнеры:
+```bash
 docker run --name url_postgres -e POSTGRES_PASSWORD=your_pass -p 5432:5432 -d postgres
 docker run --name url_redis -p 6379:6379 -d redis
-2. Запуск сервера
-Из корня проекта выполните:
 
-Bash
+```
+
+### 2. Запуск приложения
+
+```bash
 go run app/main.go
-Сервер запустится на http://localhost:8080.
 
-📡 API Эндпоинты
-1. Сокращение ссылки
-POST /shorten
+```
 
-Body (JSON): ```json
-{ "url": "https://google.com" }
+---
 
-Response: Возвращает короткую ссылку (сохраняется в Postgres).
+## 🛠 API Reference
 
-2. Переход по ссылке (Redirect)
-GET /{shortCode}
+### Создать ссылку
 
-Ищет ссылку в Redis.
+`POST /shorten`
 
-Если в кеше нет — берет из Postgres и сохраняет в Redis.
+```json
+{
+  "url": "[https://extremely-long-url.com/data/2026](https://extremely-long-url.com/data/2026)"
+}
 
-Выполняет редирект (HTTP 301).
+```
 
-🔍 Проверка кеширования (Redis)
-Чтобы убедиться, что данные попали в Redis:
+### Перейти по ссылке
 
-Создайте ссылку через POST.
+`GET /{code}`
 
-Перейдите по ней через GET (в браузере или Postman).
+> **Примечание:** При переходе сервис сначала проверит наличие кода в Redis. Если его там нет, он достанет его из Postgres и положит в кеш на 24 часа.
 
-Проверьте содержимое Redis в терминале:
+---
 
-Bash
-docker exec -it url_redis redis-cli
-KEYS *
-📂 Структура проекта
-app/main.go — точка входа и инициализация зависимостей.
+## 📦 Структура проекта
 
-internal/handler/ — HTTP логика (Shorten, Redirect).
+| Директория | Описание |
+| --- | --- |
+| `app/` | Точка входа и инициализация (Main) |
+| `internal/handler/` | HTTP роутинг и обработка запросов |
+| `internal/service/` | Бизнес-логика и алгоритм Base62 |
+| `internal/repo/` | Логика работы с БД и Redis-кешем |
 
-internal/service/ — бизнес-логика и генерация кодов (Base62).
+---
 
-internal/repo/ — работа с БД и кешем.
+## 🏗 Roadmap (Что можно добавить)
+
+* [ ] Счетчик кликов для каждой ссылки
+* [ ] Валидация вводимых URL
+* [ ] Удаление ссылок по истечении времени (TTL)
+
+```
+
+---
+
+### Почему это будет выглядеть круто:
+1.  **Badges (Щиты)**: В самом верху будут цветные плашки с логотипами технологий (Go, Redis, Docker).
+2.  **Таблица**: Структура проекта в виде таблицы выглядит аккуратнее, чем просто список.
+3.  **Roadmap**: Чек-боксы (To-Do list) показывают, что проект развивается.
 
 
-to do 
-push to github
+
+**Хочешь, я помогу тебе сделать скриншот ответа из Postman и вставить его в README, чтобы пользователи сразу видели результат?**
+
+```
